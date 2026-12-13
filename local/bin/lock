@@ -1,0 +1,14 @@
+#!/bin/sh
+# Pink Plum screen lock wrapper
+# Tries the common Wayland lockers in order of preference.
+
+if command -v swaylock >/dev/null 2>&1; then
+    exec swaylock -f
+elif command -v hyprlock >/dev/null 2>&1; then
+    exec hyprlock
+elif command -v gtklock >/dev/null 2>&1; then
+    exec gtklock
+fi
+
+rofi -e "No screen locker found.\n\nInstall swaylock (or hyprlock / gtklock)." \
+    -theme "$HOME/.config/rofi/powermenu.rasi"

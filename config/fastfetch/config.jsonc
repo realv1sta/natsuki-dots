@@ -1,0 +1,112 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "kitty",
+    "source": "~/Pictures/natsuki.jpg",
+    "height": 13,
+    "preserveAspectRatio": true,
+    "padding": {
+      "top": 0,
+      "left": 1,
+      "right": 2
+    }
+  },
+  "display": {
+    "separator": "  ",
+    "key": {
+      "width": 6
+    },
+    "color": {
+      "keys": "#f9a8d4",
+      "title": "#f472b6",
+      "output": "#f4d9dc",
+      "separator": "#a63164"
+    },
+    "bar": {
+      "char": {
+        "elapsed": "━",
+        "remaining": "─"
+      },
+      "width": 14,
+      "color": {
+        "elapsed": "#f472b6",
+        "total": "#4d1d39"
+      }
+    },
+    "percent": {
+      "type": 3
+    }
+  },
+  "modules": [
+    {
+      "type": "title",
+      "key": "╭─ 󰀄",
+      "keyColor": "#f472b6",
+      "outputColor": "#f472b6",
+      "format": "{user-name}@{host-name}"
+    },
+    {
+      "type": "custom",
+      "key": "│",
+      "keyColor": "#f472b6"
+    },
+    {
+      "type": "os",
+      "key": "├─ ",
+      "keyColor": "#f472b6"
+    },
+    {
+      "type": "kernel",
+      "key": "├─ ",
+      "keyColor": "#f472b6"
+    },
+    {
+      "type": "wm",
+      "key": "├─ 󰖲",
+      "keyColor": "#f472b6"
+    },
+    {
+      "type": "shell",
+      "key": "├─ ",
+      "keyColor": "#f472b6"
+    },
+    {
+      "type": "cpu",
+      "key": "├─ 󰻠",
+      "keyColor": "#f472b6",
+      "showPeCoreCount": true
+    },
+    {
+      "type": "gpu",
+      "key": "├─ 󰄫",
+      "keyColor": "#f472b6"
+    },
+    {
+      "type": "memory",
+      "key": "├─ 󰍛",
+      "keyColor": "#f472b6"
+    },
+    {
+      "type": "disk",
+      "key": "├─ ",
+      "keyColor": "#f472b6",
+      "folders": "/"
+    },
+    {
+      "type": "battery",
+      "key": "├─ 󰁹",
+      "keyColor": "#f472b6"
+    },
+    {
+      "type": "custom",
+      "key": "│",
+      "keyColor": "#f472b6"
+    },
+    {
+      "type": "colors",
+      "key": "╰─ 󰏘",
+      "keyColor": "#f472b6",
+      "symbol": "circle"
+    }
+  ]
+}

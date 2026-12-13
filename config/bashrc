@@ -1,0 +1,25 @@
+#
+# ~/.bashrc
+#
+
+# If not running interactively, don't do anything
+[[ $- != *i* ]] && return
+
+# alias ls='ls --color=auto'
+# alias grep='grep --color=auto'
+# PS1='[\u@\h \W]\$ '
+alias fetch='command fetch'
+
+# fastfetch draws its image logo in pixels, not text cells, so if the terminal
+# scrolls while it prints, the logo drifts a row and collides with the prompt.
+# Give it a fresh screen first so it always lands perfectly aligned.
+fastfetch() {
+    printf '\033[H\033[2J'
+    command fastfetch "$@"
+}
+
+command -v fastfetch >/dev/null 2>&1 && fastfetch
+command -v starship  >/dev/null 2>&1 && eval "$(starship init bash)"
+
+# opencode
+export PATH="$HOME/.opencode/bin:$PATH"

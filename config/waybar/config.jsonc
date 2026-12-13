@@ -1,0 +1,101 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 40,
+    "spacing": 8,
+    "margin-top": 8,
+    "margin-left": 14,
+    "margin-right": 14,
+    "margin-bottom": 0,
+    "modules-left": [
+        "custom/launcher",
+        "mango/workspaces",
+        "mango/layout"
+    ],
+    "modules-center": [
+        "mpris",
+        "clock"
+    ],
+    "modules-right": [
+        "mango/window",
+        "network",
+        "custom/usb",
+        "battery",
+        "custom/lock",
+        "custom/power"
+    ],
+    "mango/workspaces": {
+        "format": "{name}"
+    },
+    "mango/window": {
+        "format": "{}",
+        "max-length": 34
+    },
+    "mpris": {
+        "format": "󰝚  {title}",
+        "format-paused": "󰏤  {title}",
+        "max-length": 34,
+        "tooltip-format": "{player} — {title}\n{artist} — {album}"
+    },
+    "clock": {
+        "format": "{:%H:%M}",
+        "format-alt": "{:%a %d %b · %H:%M}",
+        "tooltip-format": "<tt><small>{calendar}</small></tt>"
+    },
+    "network": {
+        "interval": 5,
+        "format-wifi": "{icon}",
+        "format-ethernet": "󰈀",
+        "format-disconnected": "󰤯",
+        "format-icons": [
+            "󰤟",
+            "󰤢",
+            "󰤥",
+            "󰤨"
+        ],
+        "tooltip-format-wifi": "Wi-Fi Signal: {signalStrength}%",
+        "tooltip-format-ethernet": "Ethernet Connected",
+        "tooltip-format-disconnected": "Disconnected"
+    },
+    "custom/usb": {
+        "exec": "~/.config/waybar/usb-check.sh",
+        "return-type": "json",
+        "interval": 3,
+        "on-click": "~/.config/waybar/usb-check.sh open"
+    },
+    "battery": {
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon}   {capacity}%",
+        "format-charging": "󰂄   {capacity}%",
+        "format-plugged": "   {capacity}%",
+        "format-icons": [
+            "",
+            "",
+            "",
+            "",
+            ""
+        ],
+        "tooltip-format": "{timeTo} left"
+    },
+    "custom/launcher": {
+        "format": "󰀻",
+        "tooltip": "Applications",
+        "on-click": "rofi -show drun"
+    },
+    "custom/power": {
+        "format": "",
+        "tooltip": "Power menu",
+        "on-click": "~/.local/bin/powermenu"
+    },
+    "mango/layout": {
+        "format": "{}"
+    },
+    "custom/lock": {
+        "format": "",
+        "tooltip": "Lock screen",
+        "on-click": "~/.local/bin/lock"
+    }
+}

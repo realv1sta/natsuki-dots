@@ -1,0 +1,15 @@
+# local secrets
+config/opencode/service.json
+*.secrets
+
+# editor / OS noise
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# backups and experiments
+*.bak
+*.bak[0-9]*
+*.save
+*.orig

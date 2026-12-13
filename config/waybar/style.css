@@ -1,0 +1,267 @@
+* {
+    font-family: "JetBrains Nerd Font Propo", "Font Awesome 6 Free", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+}
+
+/* Floating frosted bar */
+window#waybar {
+    padding: 0 4px;
+    border-radius: 20px;
+    border: 1px solid rgba(244, 157, 204, 0.14);
+    background: linear-gradient(180deg,
+        rgba(54, 21, 47, 0.84) 0%,
+        rgba(31, 11, 28, 0.86) 100%);
+    box-shadow:
+        0 8px 26px rgba(0, 0, 0, 0.55),
+        0 0 22px rgba(244, 114, 182, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    color: #f4d9dc;
+}
+
+window#waybar.hidden {
+    opacity: 0;
+}
+
+/* Capsule group for every module */
+#workspaces,
+#mode,
+#layout,
+#mpris,
+#window,
+#clock,
+#pulseaudio,
+#network,
+#custom-usb,
+#custom-launcher,
+#custom-lock,
+#custom-power,
+#battery {
+    background-image: linear-gradient(180deg,
+        rgba(101, 42, 81, 0.34) 0%,
+        rgba(58, 22, 49, 0.30) 100%);
+    border: 1px solid rgba(255, 211, 233, 0.06);
+    border-radius: 999px;
+    margin: 5px 3px;
+    padding: 0 13px;
+    color: #e9c6d8;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    transition: background-color 0.25s ease,
+                color 0.25s ease,
+                border-color 0.25s ease;
+}
+
+#mode:hover,
+#mpris:hover,
+#window:hover,
+#clock:hover,
+#pulseaudio:hover,
+#network:hover,
+#custom-usb:hover,
+#custom-launcher:hover,
+#custom-lock:hover,
+#custom-power:hover,
+#battery:hover {
+    background-image: linear-gradient(180deg,
+        rgba(204, 86, 158, 0.48) 0%,
+        rgba(133, 45, 98, 0.40) 100%);
+    border-color: rgba(244, 157, 204, 0.32);
+    color: #fff1f7;
+}
+
+/* Workspaces */
+#workspaces {
+    padding: 0 4px;
+    margin-left: 3px;
+}
+
+#workspaces button {
+    padding: 0 10px;
+    margin: 3px 2px;
+    border-radius: 999px;
+    background: transparent;
+    color: #b982a0;
+    box-shadow: none;
+    transition: all 0.22s ease;
+}
+
+#workspaces button:hover {
+    background-color: rgba(244, 114, 182, 0.18);
+    color: #ffe4f1;
+}
+
+#workspaces button.active,
+#workspaces button.focused {
+    background-image: linear-gradient(135deg, #f472b6, #be185d);
+    color: #2a0f25;
+    font-weight: 800;
+    box-shadow: 0 0 12px rgba(244, 114, 182, 0.45);
+}
+
+#workspaces button.urgent {
+    background-image: linear-gradient(135deg, #fb7185, #9f1239);
+    color: #fff1f7;
+}
+
+/* Mango layout */
+#layout {
+    background-image: linear-gradient(135deg,
+        rgba(190, 24, 93, 0.50),
+        rgba(99, 41, 79, 0.50));
+    border-color: rgba(244, 157, 204, 0.28);
+    color: #fbcfe8;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
+/* Center clock */
+#clock {
+    background-image: linear-gradient(135deg,
+        rgba(166, 49, 100, 0.55),
+        rgba(77, 29, 57, 0.55));
+    border-color: rgba(244, 157, 204, 0.28);
+    box-shadow: 0 0 14px rgba(244, 114, 182, 0.14);
+    color: #fce7f3;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    padding: 0 16px;
+}
+
+/* Now playing */
+#mpris {
+    background-image: linear-gradient(135deg,
+        rgba(166, 49, 100, 0.42),
+        rgba(77, 29, 57, 0.42));
+    border-color: rgba(244, 157, 204, 0.22);
+    color: #fbcfe8;
+    font-style: italic;
+}
+
+/* Active window */
+#window {
+    color: #e9c6d8;
+    font-style: italic;
+    font-weight: 500;
+}
+
+window#waybar.empty #window {
+    background: transparent;
+    border-color: transparent;
+}
+
+/* Network */
+#network {
+    color: #f9a8d4;
+}
+
+#network.disconnected {
+    background-color: rgba(127, 29, 49, 0.45);
+    border-color: rgba(251, 113, 133, 0.35);
+    color: #fda4af;
+}
+
+/* USB / Dolphin */
+#custom-usb {
+    color: #fbcfe8;
+}
+
+#custom-usb.connected {
+    background-image: linear-gradient(135deg,
+        rgba(190, 24, 93, 0.55),
+        rgba(166, 49, 100, 0.45));
+    border-color: rgba(244, 157, 204, 0.45);
+    color: #fff1f7;
+    box-shadow: 0 0 10px rgba(244, 114, 182, 0.25);
+}
+
+/* Launcher + lock + power */
+#custom-launcher {
+    margin-left: 6px;
+    padding: 0 12px;
+    color: #f9a8d4;
+    font-size: 15px;
+}
+
+#custom-lock {
+    padding: 0 12px;
+    color: #fbcfe8;
+    font-size: 14px;
+}
+
+#custom-power {
+    margin-right: 6px;
+    padding: 0 12px;
+    color: #f472b6;
+    font-size: 15px;
+}
+
+#custom-power:hover {
+    background-image: linear-gradient(180deg,
+        rgba(190, 24, 93, 0.60) 0%,
+        rgba(120, 20, 60, 0.50) 100%);
+    border-color: rgba(251, 113, 133, 0.40);
+    color: #fff1f7;
+}
+
+/* Battery */
+#battery {
+    color: #f9a8d4;
+    min-width: 86px;
+    letter-spacing: 0.4px;
+    margin-right: 3px;
+}
+
+#battery.charging,
+#battery.plugged {
+    background-image: linear-gradient(135deg,
+        rgba(190, 24, 93, 0.55),
+        rgba(99, 41, 79, 0.55));
+    border-color: rgba(249, 168, 212, 0.40);
+    color: #fce7f3;
+}
+
+#battery.warning:not(.charging) {
+    background-color: rgba(146, 64, 14, 0.42);
+    border-color: rgba(251, 191, 36, 0.40);
+    color: #fcd34d;
+}
+
+#battery.critical:not(.charging) {
+    background-color: rgba(159, 18, 57, 0.55);
+    border-color: rgba(251, 113, 133, 0.55);
+    color: #fecdd3;
+    animation: blink 0.9s steps(2) infinite;
+}
+
+/* Audio */
+#pulseaudio {
+    color: #f9a8d4;
+}
+
+#pulseaudio.muted {
+    background-color: rgba(127, 29, 49, 0.45);
+    border-color: rgba(251, 113, 133, 0.35);
+    color: #fda4af;
+}
+
+/* Tooltips */
+tooltip {
+    background: rgba(35, 12, 29, 0.97);
+    border: 1px solid rgba(244, 157, 204, 0.30);
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+}
+
+tooltip label {
+    color: #f4d9dc;
+    padding: 6px 10px;
+}
+
+@keyframes blink {
+    to {
+        opacity: 0.4;
+    }
+}

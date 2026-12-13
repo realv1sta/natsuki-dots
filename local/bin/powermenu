@@ -1,0 +1,18 @@
+#!/bin/sh
+# Pink Plum power menu (rofi themed)
+
+choice=$(printf '%s\n' \
+    "   Lock" \
+    "   Logout" \
+    "   Suspend" \
+    "   Reboot" \
+    "   Shut down" \
+    | rofi -dmenu -i -no-custom -no-show-icons -p "Power" -theme "$HOME/.config/rofi/powermenu.rasi")
+
+case "$choice" in
+    *Lock)      ~/.local/bin/lock ;;
+    *Logout)    mmsg dispatch quit ;;
+    *Suspend)   loginctl suspend ;;
+    *Reboot)    loginctl reboot ;;
+    *Shut*)     loginctl poweroff ;;
+esac

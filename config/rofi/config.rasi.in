@@ -1,0 +1,17 @@
+configuration {
+    modi: "drun,run,window";
+    show-icons: true;
+    icon-theme: "breeze";
+    display-drun: "Apps";
+    display-run: "Run";
+    display-window: "Windows";
+    matching: "fuzzy";
+    sorting-method: "fzf";
+    case-smart: true;
+    scroll-method: 1;
+    cycle: false;
+    drun-display-format: "{name}";
+    window-format: "{c}   {t}";
+}
+
+@theme "@ROFI_DIR@/pink-plum.rasi"

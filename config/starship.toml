@@ -1,0 +1,68 @@
+format = """
+[░▒▓](#cd569e)\
+[ 󰔱 ](bg:#cd569e fg:#2f1229)\
+[](bg:#a63164 fg:#cd569e)\
+$directory\
+[](fg:#a63164 bg:#63294f)\
+$git_branch\
+$git_status\
+[](fg:#63294f bg:#4d1d39)\
+$nodejs\
+$rust\
+$golang\
+$php\
+[](fg:#4d1d39 bg:#2a0f25)\
+$time\
+[ ](fg:#2a0f25)\
+$character"""
+
+[directory]
+style = "fg:#fdf2f8 bg:#a63164"
+format = "[ $path ]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[directory.substitutions]
+"Documents" = "󰈙 "
+"Downloads" = " "
+"Music" = " "
+"Pictures" = " "
+
+[git_branch]
+symbol = ""
+style = "bg:#63294f"
+format = '[[ $symbol $branch ](fg:#fbcfe8 bg:#63294f)]($style)'
+
+[git_status]
+style = "bg:#63294f"
+format = '[[($all_status$ahead_behind )](fg:#fbcfe8 bg:#63294f)]($style)'
+
+[nodejs]
+symbol = ""
+style = "bg:#4d1d39"
+format = '[[ $symbol ($version) ](fg:#f5d0e0 bg:#4d1d39)]($style)'
+
+[rust]
+symbol = ""
+style = "bg:#4d1d39"
+format = '[[ $symbol ($version) ](fg:#f5d0e0 bg:#4d1d39)]($style)'
+
+[golang]
+symbol = ""
+style = "bg:#4d1d39"
+format = '[[ $symbol ($version) ](fg:#f5d0e0 bg:#4d1d39)]($style)'
+
+[php]
+symbol = ""
+style = "bg:#4d1d39"
+format = '[[ $symbol ($version) ](fg:#f5d0e0 bg:#4d1d39)]($style)'
+
+[time]
+disabled = false
+time_format = "%R"
+style = "bg:#2a0f25"
+format = '[[  $time ](fg:#e9b8d0 bg:#2a0f25)]($style)'
+
+[character]
+success_symbol = "[❯](bold fg:#f472b6)"
+error_symbol = "[❯](bold fg:#fb7185)"
